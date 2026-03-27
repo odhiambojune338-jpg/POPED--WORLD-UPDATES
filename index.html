@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POpCoRN 🍿 - News</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>POpCoRN 🍿</h1>
+    <nav>
+      <button onclick="filterCategory('all')" aria-label="Show All News">All</button>
+      <button onclick="filterCategory('world')" aria-label="Filter World News">World</button>
+      <button onclick="filterCategory('tech')" aria-label="Filter Tech News">Tech</button>
+      <button onclick="filterCategory('sports')" aria-label="Filter Sports News">Sports</button>
+    </nav>
+  </header>
+
+  <main id="news-container">
+    <!-- News cards will appear here dynamically -->
+  </main>
+
+  <footer>
+    <p>&copy; 2026 POpCoRN News</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+/* Reset and body */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+/* Header */
+header {
+  background: #ff6f61;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+}
+
+/* Navigation buttons */
+nav button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  background: white;
+  color: #ff6f61;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+nav button:hover {
+  background: #ffe0dc;
+}
+
+/* Main container */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px;
+}
+
+/* News card */
+.news-card {
+  background: white;
+  border-radius: 8px;
+  margin: 10px;
+  width: 300px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.news-card:hover {
+  transform: scale(1.02);
+}
+
+/* News card image */
+.news-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Card title */
+.news-card h2 {
+  margin: 10px;
+  font-size: 18px;
+}
+
+/* Card content */
+.news-card p {
+  margin: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #333;
+  color: white;
+  margin-top: 20px;
+}
+const newsContainer = document.getElementById("news-container");
+
+// News data
+const newsData = [
+  {
+    title: "Global Market Hits New Highs",
+    category: "world",
+    image: "https://picsum.photos/id/1011/400/200",
+    content: "Stocks are rising worldwide as economic confidence grows."
+  },
+  {
+    title: "New AI Tech Released",
+    category: "tech",
+    image: "https://picsum.photos/id/180/400/200",
+    content: "A revolutionary AI software promises to change daily life."
+  },
+  {
+    title: "Football Championship Finals",
+    category: "sports",
+    image: "https://picsum.photos/id/1025/400/200",
+    content: "The finals will take place next Sunday with top teams."
+  },
+  {
+    title: "Breakthrough in Clean Energy",
+    category: "tech",
+    image: "https://picsum.photos/id/1032/400/200",
+    content: "Scientists announce a new solar panel with record efficiency."
+  },
+  {
+    title: "Elections Around the World",
+    category: "world",
+    image: "https://picsum.photos/id/1043/400/200",
+    content: "Several countries head to the polls this week."
+  },
+  {
+    title: "Local Marathon Event",
+    category: "sports",
+    image: "https://picsum.photos/id/1050/400/200",
+    content: "Thousands of runners participate in the city marathon."
+  }
+];
+
+// Display news cards
+function displayNews(newsArray) {
+  newsContainer.innerHTML = ""; // Clear container
+  newsArray.forEach(news => {
+    const card = document.createElement("div");
+    card.className = "news-card";
+    card.innerHTML = `
+      <img src="${news.image}" alt="${news.title}">
+      <h2>${news.title}</h2>
+      <p>${news.content}</p>
+    `;
+    newsContainer.appendChild(card);
+  });
+}
+
+// Show all news initially
+displayNews(newsData);
+
+// Filter by category
+function filterCategory(category) {
+  if(category === "all") {
+    displayNews(newsData);
+  } else {
+    const filtered = newsData.filter(n => n.category === category);
+    displayNews(filtered);
+  }
+}
